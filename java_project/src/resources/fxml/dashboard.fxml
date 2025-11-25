@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.DashboardController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #1e3a8a; -fx-padding: 15;">
+         <children>
+            <Label text="CSE202 Banking System" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="welcomeLabel" text="Welcome, User" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#handleLogout" style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;" text="Logout" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab text="Dashboard">
+               <content>
+                  <VBox spacing="20.0">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <Label text="Financial Overview">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalBalanceLabel" text="Total Balance: P 0.00" textFill="#2563eb">
+                           <font>
+                              <Font size="36.0" />
+                           </font>
+                        </Label>
+                        <Separator prefWidth="200.0" />
+                        <Label text="Recent Transactions">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <TableView fx:id="transactionsTable" prefHeight="400.0" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="dateCol" prefWidth="150.0" text="Date" />
+                            <TableColumn fx:id="typeCol" prefWidth="100.0" text="Type" />
+                              <TableColumn fx:id="descCol" prefWidth="250.0" text="Description" />
+                              <TableColumn fx:id="amountCol" prefWidth="100.0" style="-fx-alignment: CENTER-RIGHT;" text="Amount" />
+                          </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+          <Tab text="My Accounts">
+               <content>
+                  <VBox spacing="20.0">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleRefresh" text="Refresh" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button mnemonicParsing="false" onAction="#handleOpenAccount" style="-fx-background-color: #2563eb; -fx-text-fill: white;" text="+ Open New Account" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="accountsTable" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="accNumCol" prefWidth="150.0" text="Account Number" />
+                            <TableColumn fx:id="accTypeCol" prefWidth="100.0" text="Type" />
+                              <TableColumn fx:id="branchCol" prefWidth="150.0" text="Branch" />
+                              <TableColumn fx:id="balCol" prefWidth="100.0" style="-fx-alignment: CENTER-RIGHT;" text="Balance" />
+                          </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+            <Tab text="Operations">
+               <content>
+                  <VBox alignment="TOP_CENTER" spacing="20.0">
+                     <padding>
+                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                     </padding>
+                     <children>
+                        <Label text="Perform Transaction">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                        <VBox maxWidth="400.0" spacing="15.0" style="-fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 20; -fx-background-color: #f9fafb;">
+                           <children>
+                              <Label text="Select Account" />
+                              <ComboBox fx:id="accountSelector" maxWidth="1.7976931348623157E308" />
+                              <Label text="Transaction Type" />
+                              <ComboBox fx:id="operationTypeSelector" maxWidth="1.7976931348623157E308" />
+                              <Label text="Amount (BWP)" />
+                              <TextField fx:id="amountField" promptText="0.00" />
+                              <Button mnemonicParsing="false" onAction="#handleSubmitTransaction" prefWidth="400.0" style="-fx-background-color: #10b981; -fx-text-fill: white;" text="Submit Transaction">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Button>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+</BorderPane>
