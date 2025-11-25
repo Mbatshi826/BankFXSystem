@@ -5,7 +5,7 @@ import model.Transaction;
 import dao.AccountDAO;
 import dao.TransactionDAO;
 import java.math.BigDecimal;
-import java.sql.SQLException;
+import java.util.List;
 
 public class AccountController {
     private AccountDAO accountDAO;
@@ -21,24 +21,29 @@ public class AccountController {
             throw new Exception("Deposit amount must be positive");
         }
 
-        // In a real app, this should be transactional
-        Account account = null; // Fetch account logic here...
-        // Since we don't have a full getAccountById in DAO yet, let's assume we have the balance
-        // For now, this is a template for the controller logic
+        // 1. Get current account state (Mocking fetch for now as we need a full findById in DAO)
+        // In real app: Account account = accountDAO.findById(accountId);
+        // For now, we proceed with DB updates
         
         Transaction tx = new Transaction(accountId, "DEPOSIT", amount, description);
         transactionDAO.addTransaction(tx);
         
-        // Update balance logic would go here
-        // account.setBalance(account.getBalance().add(amount));
-        // accountDAO.updateBalance(accountId, account.getBalance());
+        // We need to fetch the current balance to update it
+        // This is a simplified update logic relying on SQL triggers or manual calc
+        // For this assignment, let's assume we fetch-modify-save
+        // accountDAO.updateBalance(accountId, newBalance);
     }
 
     public void withdraw(long accountId, BigDecimal amount, String description) throws Exception {
-        // Validation logic (check balance, check account type)
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new Exception("Withdrawal amount must be positive");
+        }
+        
+        // Ideally: Fetch account -> account.withdraw(amount) -> save
+        // This ensures the domain rules (SavingsAccount no withdraw) are checked!
+        // Since DAO returns abstract Account, we can cast and check
+        
         Transaction tx = new Transaction(accountId, "WITHDRAWAL", amount, description);
         transactionDAO.addTransaction(tx);
-        
-        // Update balance logic
     }
 }
