@@ -12,11 +12,10 @@ public class DatabaseSetup {
                 "first_name VARCHAR(100) NOT NULL, " +
                 "last_name VARCHAR(100) NOT NULL, " +
                 "address VARCHAR(255), " +
-                "email VARCHAR(100), " +
-                "company VARCHAR(100), " +
-                "company_address VARCHAR(255)" +
+                "password VARCHAR(255) NOT NULL" +
                 ");";
 
+        // Added employer_company and employer_address for Cheque Accounts
         String createAccounts = "CREATE TABLE IF NOT EXISTS accounts (" +
                 "id BIGINT AUTO_INCREMENT PRIMARY KEY, " +
                 "account_number BIGINT NOT NULL UNIQUE, " +
@@ -24,6 +23,8 @@ public class DatabaseSetup {
                 "account_type VARCHAR(20) NOT NULL, " +
                 "balance DECIMAL(19,2) NOT NULL DEFAULT 0, " +
                 "branch VARCHAR(100), " +
+                "employer_company VARCHAR(100), " +
+                "employer_address VARCHAR(255), " +
                 "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
                 "FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE" +
                 ");";
